@@ -1,0 +1,27 @@
+const Task = require('../models/Task');
+//crud methds
+//listing all the tasks
+const getTasks = async (req, res) => {
+    const tasks = await Task.find();
+    res.json(tasks);
+};
+
+//create the tasks
+const createTask = async (req, res) => {
+    const {title} = req.body;
+    const task = new Task({title});
+    await task.save();
+    res.status(201).json(task);
+};
+
+//Deleting the task
+const deleteTask = async (req, res) => {
+    await Task.findByIdAndDelete(req.params.id);
+    res.json({message:'task deleted successfully...!!'})
+};
+
+module.exports = {
+    getTasks,
+    createTask,
+    deleteTask
+};
